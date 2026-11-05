@@ -1,0 +1,31 @@
+backend:
+  name: github
+  repo: local/my-news-site
+  
+  
+
+media_folder: static/images
+public_folder: /images
+
+collections:
+  - name: posts
+    label: المقالات
+    label_singular: مقال
+    folder: content/posts
+    create: true
+    extension: md
+    fields:
+      - { name: title, label: العنوان, widget: string }
+      - { name: date, label: تاريخ النشر, widget: datetime }
+      - { name: draft, label: مسودة, widget: boolean, default: true }
+      - { name: image, label: صورة الخبر, widget: image, required: false }
+      - { name: body, label: نص المقال, widget: markdown }
+      - label: "القسم"
+        name: "categories"
+        widget: "select"
+        multiple: true
+        options:
+          - "محليات"
+          - "سياسة"
+          - "تاريخ"
+          - "تقنية"

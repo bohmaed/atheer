@@ -1,0 +1,17 @@
+baseURL = "http://localhost:1313/"
+languageCode = "ar"
+defaultContentLanguage = "ar"
+title = "مدونتي الإخبارية"
+
+[languages.ar]
+  locale = "ar"
+  direction = "rtl"
+  label = "العربية"
+  title = "مدونتي الإخبارية"
+
+[params]
+  # خطوط نظام سريعة لا تحتاج إلى تنزيل ملفات خطوط خارجية.
+  fontFamily = "Tahoma, Arial, sans-serif"
+
+[taxonomies]
+  category = "categories"

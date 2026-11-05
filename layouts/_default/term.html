@@ -1,0 +1,16 @@
+{{ define "main" }}
+<main class="container">
+  <h1>{{ .Title }}</h1>
+
+  <div class="news-grid">
+    {{ range .Pages }}
+      <article class="news-card">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <time>{{ .Date.Format "2006-01-02" }}</time>
+      </article>
+    {{ else }}
+      <p>لا توجد مقالات في هذا القسم.</p>
+    {{ end }}
+  </div>
+</main>
+{{ end }}

@@ -1,0 +1,65 @@
+{{ define "main" }}
+  {{ $news := .Site.RegularPages.ByDate.Reverse }}
+
+  <main class="news-home">
+    <header class="site-header">
+      <p>{{ .Site.Title }}</p>
+      <h1>آخر الأخبار</h1>
+    </header>
+
+    {{ if gt (len $news) 0 }}
+      <section class="news-grid" aria-label="الأخبار">
+        {{ range $index, $page := $news }}
+          {{ if eq $index 0 }}
+            <article class="lead-story">
+              {{ with $page.Params.image }}
+                <a class="lead-story-image" href="{{ $page.RelPermalink }}">
+                  <img src="{{ . | relURL }}" alt="{{ $page.Title }}">
+                </a>
+              {{ end }}
+
+              <div class="story-content">
+                <p class="story-label">الخبر الأبرز</p>
+                <h2>
+                  <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+                </h2>
+
+                {{ with $page.Date }}
+                  <time datetime="{{ .Format "2006-01-02" }}">
+                    {{ .Format "2 January 2006" }}
+                  </time>
+                {{ end }}
+
+                <p>{{ $page.Summary }}</p>
+              </div>
+            </article>
+          {{ else }}
+            <article class="news-card">
+              {{ with $page.Params.image }}
+                <a href="{{ $page.RelPermalink }}">
+                  <img src="{{ . | relURL }}" alt="{{ $page.Title }}">
+                </a>
+              {{ end }}
+
+              <div class="story-content">
+                <h2>
+                  <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+                </h2>
+
+                {{ with $page.Date }}
+                  <time datetime="{{ .Format "2006-01-02" }}">
+                    {{ .Format "2 January 2006" }}
+                  </time>
+                {{ end }}
+
+                <p>{{ $page.Summary }}</p>
+              </div>
+            </article>
+          {{ end }}
+        {{ end }}
+      </section>
+    {{ else }}
+      <p>لا توجد أخبار بعد. أضف مقالاً ليظهر هنا.</p>
+    {{ end }}
+  </main>
+{{ end }}
