@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: local/my-news-site
+  repo: bohmaed/atheer
   
   
 
