@@ -7,8 +7,7 @@ title = "مدونة أثير"
   locale = "ar"
   direction = "rtl"
   label = "العربية"
-  title = "مدونتي الإخبارية"
-
+  title = "مدونة أثير
 [params]
   # خطوط نظام سريعة لا تحتاج إلى تنزيل ملفات خطوط خارجية.
   fontFamily = "Tahoma, Arial, sans-serif"
